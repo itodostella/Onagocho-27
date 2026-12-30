@@ -17,7 +17,7 @@ main{max-width:480px;margin:auto;padding:16px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0 0 8px}
 header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 button{font:inherit;font-weight:700;border:0;border-radius:24px;padding:10px 16px;background:var(--accent);color:var(--on);cursor:pointer}
-input[type=text],input[type=number],select,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--accent);background:var(--panel);color:var(--text)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--accent);background:var(--panel);color:var(--text)}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--green);flex:none}
 #hero{overflow:hidden;border-radius:20px;margin:12px 0 4px;}
 #track{display:flex;transition:transform .7s}
@@ -47,6 +47,7 @@ header h1,#date{text-shadow:0 0 8px var(--bg)}
 .ring span{position:absolute;left:calc(50% - 22px);top:calc(50% - 22px);width:44px;height:44px;transform:rotate(var(--a)) translateY(-105px) rotate(calc(-1 * var(--a)))}
 .ring i{display:block;font:28px/44px sans-serif;font-style:normal;animation:spin 6s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
+nav button{padding:9px 11px;font-size:14px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:10px;background:#800020;z-index:4}
 nav button{background:none;color:#fff}nav button.on{background:#ffa6c9;color:#4d0015}
 body{padding-bottom:80px}section .row{margin:6px 0}
@@ -77,6 +78,7 @@ body{padding-bottom:80px}section .row{margin:6px 0}
   <header><h1>Onagocho '27</h1><button id="theme" aria-label="Switch day or night">🌓</button></header>
   <div id="today">
   <div id="date"></div>
+  <section id="due"></section>
   <div id="hero">
     <div id="track">
       <div class="card"><h2>To-do</h2><div id="heroTasks"></div></div>
@@ -100,6 +102,7 @@ body{padding-bottom:80px}section .row{margin:6px 0}
   </div>
   <div id="plan" hidden>
     <section><h2>My 2027 vision</h2><textarea id="vision" rows="3"></textarea></section>
+    <section><h2>School timetable</h2><div class="row"><select id="sDay" aria-label="Day"></select><input type="time" id="sTime" aria-label="Time"></div><div class="row"><input type="text" id="sName" placeholder="Class or study block"><button id="addClass">Add</button></div><div id="classes"></div></section>
     <section><h2>Monthly goals</h2><select id="month" aria-label="Month"></select>
       <div class="row"><input type="text" id="goal" placeholder="Goal or resolution"></div>
       <div class="row"><input type="text" id="system" placeholder="System: how I will do it"><button id="addGoal">Add</button></div>
@@ -108,6 +111,7 @@ body{padding-bottom:80px}section .row{margin:6px 0}
   <div id="grow" hidden>
     <section><h2>Bible reading</h2><p id="passage"></p><button id="readIt">I’ve read it</button>
       <p>Change where I am:</p><div class="row"><select id="book" aria-label="Book"></select><input type="number" id="chapter" min="1" aria-label="Chapter"></div></section>
+    <section><h2>Exercise schedule</h2><div class="row"><select id="eDay" aria-label="Day"></select><input type="text" id="eName" placeholder="Exercise"><button id="addEx">Add</button></div><div id="exercise"></div></section>
     <section><h2>Habits</h2><div class="row"><input type="text" id="habit" placeholder="New habit"><button id="addHabit">Add</button></div><div id="habits"></div></section>
     <section><h2>Spending</h2><label><span style="text-decoration:none">Food</span><input type="number" min="1" data-cat="Food" placeholder="₦" style="width:55%"></label><label><span style="text-decoration:none">Transport</span><input type="number" min="1" data-cat="Transport" placeholder="₦" style="width:55%"></label><label><span style="text-decoration:none">Data</span><input type="number" min="1" data-cat="Data" placeholder="₦" style="width:55%"></label><label><span style="text-decoration:none">School</span><input type="number" min="1" data-cat="School" placeholder="₦" style="width:55%"></label><label><span style="text-decoration:none">Other</span><input type="number" min="1" data-cat="Other" placeholder="₦" style="width:55%"></label>
       <div class="row"><input type="text" id="memo" placeholder="Note (optional)"><button id="addSpend">Add</button></div>
@@ -115,8 +119,16 @@ body{padding-bottom:80px}section .row{margin:6px 0}
     <section><h2>Savings</h2><p>Savings goal (₦)</p><input type="number" id="target" min="0">
       <div class="row"><input type="number" id="saveAmt" min="1" placeholder="Amount saved"><button id="addSave">Add</button></div><div id="saveBar"></div></section>
   </div>
+  <div id="create" hidden>
+    <section><h2>Content calendar</h2><input type="date" id="cDate" aria-label="Date"><div class="row"><input type="text" id="cTitle" placeholder="Content idea"></div><textarea id="cScript" rows="4" placeholder="Script"></textarea><p><button id="addContent">Add</button></p><div id="content"></div></section>
+    <section><h2>Poetry dates</h2><div class="row"><input type="date" id="pDate" aria-label="Date"><input type="text" id="pName" placeholder="Event"><button id="addDate">Add</button></div><div id="poetry"></div></section>
+  </div>
+  <div id="build" hidden>
+    <section><h2>This month’s build goal</h2><input type="text" id="buildGoal" placeholder="e.g. 1 website, 2 automations"></section>
+    <section><h2>Builds</h2><div class="row"><input type="text" id="bName" placeholder="Project"><select id="bType" aria-label="Type"><option>Website</option><option>Automation</option></select></div><div class="row"><input type="text" id="bNext" placeholder="Next step"><button id="addBuild">Add</button></div><div id="builds"></div></section>
+  </div>
 </main>
-<nav><button data-v="today" class="on">Today</button><button data-v="plan">Plan</button><button data-v="grow">Grow</button></nav>
+<nav><button data-v="today" class="on">Today</button><button data-v="plan">Plan</button><button data-v="grow">Grow</button><button data-v="create">Create</button><button data-v="build">Build</button></nav>
 
 <script>
 const $=id=>document.getElementById(id), KEY='onagocho27';
@@ -273,7 +285,46 @@ $('addSpend').onclick=()=>{
   boxes.forEach(i=>{data.spend.push({amt:+i.value,cat:i.dataset.cat,memo:$('memo').value.trim(),date:day()});i.value=''});
   $('memo').value='';done()};
 $('addSave').onclick=()=>{const amt=+$('saveAmt').value;if(!(amt>0))return;data.saved.push({amt,date:day()});$('saveAmt').value='';done()};
-document.querySelectorAll('nav button').forEach(n=>n.onclick=()=>{for(const v of ['today','plan','grow'])$(v).hidden=v!==n.dataset.v;document.querySelectorAll('nav button').forEach(m=>m.classList.toggle('on',m===n));scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(n=>n.onclick=()=>{for(const v of ['today','plan','grow','create','build'])$(v).hidden=v!==n.dataset.v;document.querySelectorAll('nav button').forEach(m=>m.classList.toggle('on',m===n));scrollTo(0,0)});
+render();
+</script>
+<script>
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const EVENTS=[['01-24','Day of Education'],['02-04','World Cancer Day'],['02-14','Valentine’s Day'],['03-08','Women’s Day'],['03-21','World Poetry Day'],['03-26','Good Friday'],['03-28','Easter'],['05-01','Workers’ Day'],['05-27','Children’s Day'],['06-12','Democracy Day'],['06-20','Father’s Day'],['10-01','Independence Day'],['10-10','Mental Health Day'],['12-01','World AIDS Day'],['12-03','Day of Persons with Disabilities'],['12-25','Christmas']].map(([d,name])=>({date:'2027-'+d,name}));
+for(const id of ['sDay','eDay'])DAYS.forEach((n,k)=>{const o=el('option',n);o.value=k;$(id).append(o)});
+const line=(list,x,text)=>{const r=el('div');r.className='row';r.append(el('span',text),del(list,x));return r};
+const ahead=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+function render3(){
+  for(const k of ['content','dates','classes','exercise','builds'])data[k]||=[];
+  const t=day(),wd=new Date().getDay(),byDate=(a,b)=>a.date.localeCompare(b.date);
+  const events=EVENTS.concat(data.dates).filter(e=>e.date>=t).sort(byDate);
+  $('poetry').replaceChildren(...events.slice(0,8).map(e=>data.dates.includes(e)?line('dates',e,`${e.date} · ${e.name}`):el('p',`${e.date} · ${e.name}`)));
+  $('content').replaceChildren(...[...data.content].sort(byDate).map(x=>{
+    const w=el('div'),l=box(`${x.date} · ${x.title}`,x.posted,v=>x.posted=v),d=el('details'),a=el('textarea');
+    l.append(del('content',x));a.value=x.script;a.rows=5;a.onchange=()=>{x.script=a.value;save()};
+    d.append(el('summary','Script'),a);w.append(l,d);return w}));
+  $('classes').replaceChildren(...[...data.classes].sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)).map(x=>line('classes',x,`${DAYS[x.day]} ${x.time} · ${x.name}`)));
+  $('exercise').replaceChildren(...[...data.exercise].sort((a,b)=>a.day-b.day).map(x=>line('exercise',x,`${DAYS[x.day]} · ${x.name}`)));
+  $('builds').replaceChildren(...data.builds.map(x=>{
+    const w=el('div'),s=el('select'),n=el('input');['Idea','Building','Testing','Live'].forEach(v=>s.append(el('option',v)));s.value=x.status;s.onchange=()=>{x.status=s.value;save();render()};
+    n.type='text';n.value=x.next;n.placeholder='Next step';n.onchange=()=>{x.next=n.value;save();render()};
+    w.append(line('builds',x,`${x.name} (${x.type})`),s,n);return w}));
+  fill('buildGoal',data.buildGoal);
+  const due=[...data.classes.filter(x=>x.day===wd).sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`📚 ${x.time} ${x.name}`),
+    ...data.exercise.filter(x=>x.day===wd).map(x=>`🏃 ${x.name}`),
+    ...data.content.filter(x=>x.date===t&&!x.posted).map(x=>`🎬 ${x.title}`),
+    ...events.filter(e=>e.date<=ahead(7)).map(e=>`✒️ ${e.date===t?'Today':'Prepare for '+e.date}: ${e.name}`)];
+  $('due').replaceChildren(el('h2','Due today and coming up'),...(due.length?due:['Nothing scheduled yet.']).map(x=>el('p',x)));
+}
+const base3=render;render=()=>{base3();render3()};
+const need=(...ids)=>ids.every(i=>$(i).value.trim());
+const clear=(...ids)=>{ids.forEach(i=>$(i).value='');save();render()};
+$('addContent').onclick=()=>{if(!need('cDate','cTitle'))return;data.content.push({date:$('cDate').value,title:$('cTitle').value.trim(),script:$('cScript').value,posted:false});clear('cDate','cTitle','cScript')};
+$('addDate').onclick=()=>{if(!need('pDate','pName'))return;data.dates.push({date:$('pDate').value,name:$('pName').value.trim()});clear('pDate','pName')};
+$('addClass').onclick=()=>{if(!need('sTime','sName'))return;data.classes.push({day:+$('sDay').value,time:$('sTime').value,name:$('sName').value.trim()});clear('sTime','sName')};
+$('addEx').onclick=()=>{if(!need('eName'))return;data.exercise.push({day:+$('eDay').value,name:$('eName').value.trim()});clear('eName')};
+$('addBuild').onclick=()=>{if(!need('bName'))return;data.builds.push({name:$('bName').value.trim(),type:$('bType').value,next:$('bNext').value.trim(),status:'Idea'});clear('bName','bNext')};
+$('buildGoal').onchange=()=>{data.buildGoal=$('buildGoal').value;save()};
 render();
 </script>
 </body>
